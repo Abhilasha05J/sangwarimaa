@@ -2726,6 +2726,348 @@ abstract class AppLocalizations {
   /// **'Week {week}'**
   String weekLabel(int week);
 
+  /// No description provided for @ancGestationalAge.
+  ///
+  /// In en, this message translates to:
+  /// **'GESTATIONAL AGE'**
+  String get ancGestationalAge;
+
+  /// No description provided for @ancHighRiskStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'High-Risk Status : '**
+  String get ancHighRiskStatus;
+
+  /// No description provided for @ancYes.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes'**
+  String get ancYes;
+
+  /// No description provided for @ancNo.
+  ///
+  /// In en, this message translates to:
+  /// **'No'**
+  String get ancNo;
+
+  /// No description provided for @ancNA.
+  ///
+  /// In en, this message translates to:
+  /// **'NA'**
+  String get ancNA;
+
+  /// No description provided for @ancWeeksValue.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} Weeks'**
+  String ancWeeksValue(int count);
+
+  /// No description provided for @ancEdd.
+  ///
+  /// In en, this message translates to:
+  /// **'EDD'**
+  String get ancEdd;
+
+  /// No description provided for @ancBpcrScore.
+  ///
+  /// In en, this message translates to:
+  /// **'BPCR Score'**
+  String get ancBpcrScore;
+
+  /// No description provided for @ancVisitN.
+  ///
+  /// In en, this message translates to:
+  /// **'ANC Visit {number}'**
+  String ancVisitN(int number);
+
+  /// No description provided for @ancWeekRangeVisit1.
+  ///
+  /// In en, this message translates to:
+  /// **'Before 12 Weeks'**
+  String get ancWeekRangeVisit1;
+
+  /// No description provided for @ancWeekRangeVisit2.
+  ///
+  /// In en, this message translates to:
+  /// **'14-26 Weeks'**
+  String get ancWeekRangeVisit2;
+
+  /// No description provided for @ancWeekRangeVisit3.
+  ///
+  /// In en, this message translates to:
+  /// **'28-34 Weeks'**
+  String get ancWeekRangeVisit3;
+
+  /// No description provided for @ancWeekRangeVisit4.
+  ///
+  /// In en, this message translates to:
+  /// **'36 Weeks'**
+  String get ancWeekRangeVisit4;
+
+  /// No description provided for @ancPregnancyRegistration.
+  ///
+  /// In en, this message translates to:
+  /// **'Pregnancy Registration'**
+  String get ancPregnancyRegistration;
+
+  /// No description provided for @ancRegisteredDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Registered Date - {date}'**
+  String ancRegisteredDate(String date);
+
+  /// No description provided for @ancStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Status'**
+  String get ancStatus;
+
+  /// No description provided for @ancStatusValue.
+  ///
+  /// In en, this message translates to:
+  /// **'Status : {value}'**
+  String ancStatusValue(String value);
+
+  /// No description provided for @ancPregnancyRegistered.
+  ///
+  /// In en, this message translates to:
+  /// **'Pregnancy registered'**
+  String get ancPregnancyRegistered;
+
+  /// No description provided for @ancMcpCardReceived.
+  ///
+  /// In en, this message translates to:
+  /// **'MCP Card received'**
+  String get ancMcpCardReceived;
+
+  /// No description provided for @ancRchIdGenerated.
+  ///
+  /// In en, this message translates to:
+  /// **'RCH ID generated'**
+  String get ancRchIdGenerated;
+
+  /// No description provided for @ancAshaAssigned.
+  ///
+  /// In en, this message translates to:
+  /// **'ASHA assigned'**
+  String get ancAshaAssigned;
+
+  /// No description provided for @ancVisitTimeline.
+  ///
+  /// In en, this message translates to:
+  /// **'ANC Visit Timeline'**
+  String get ancVisitTimeline;
+
+  /// No description provided for @ancMedicineTracker.
+  ///
+  /// In en, this message translates to:
+  /// **'Medicine Tracker'**
+  String get ancMedicineTracker;
+
+  /// No description provided for @ancImmunizationDuringPregnancy.
+  ///
+  /// In en, this message translates to:
+  /// **'Immunization During Pregnancy'**
+  String get ancImmunizationDuringPregnancy;
+
+  /// No description provided for @ancUltrasoundMonitoring.
+  ///
+  /// In en, this message translates to:
+  /// **'Ultrasound Monitoring'**
+  String get ancUltrasoundMonitoring;
+
+  /// No description provided for @ancCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed'**
+  String get ancCompleted;
+
+  /// No description provided for @ancDue.
+  ///
+  /// In en, this message translates to:
+  /// **'Due'**
+  String get ancDue;
+
+  /// No description provided for @ancUnlocksAtWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlocks at week {week}'**
+  String ancUnlocksAtWeek(int week);
+
+  /// No description provided for @ancTestsCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Tests : {done}/{total}'**
+  String ancTestsCount(int done, int total);
+
+  /// No description provided for @ancIron.
+  ///
+  /// In en, this message translates to:
+  /// **'Iron'**
+  String get ancIron;
+
+  /// No description provided for @ancCalcium.
+  ///
+  /// In en, this message translates to:
+  /// **'Calcium'**
+  String get ancCalcium;
+
+  /// No description provided for @ancBenefits.
+  ///
+  /// In en, this message translates to:
+  /// **'Benefits'**
+  String get ancBenefits;
+
+  /// No description provided for @ancIronBenefit1.
+  ///
+  /// In en, this message translates to:
+  /// **'Prevents Anemia'**
+  String get ancIronBenefit1;
+
+  /// No description provided for @ancIronBenefit2.
+  ///
+  /// In en, this message translates to:
+  /// **'Improves Maternal Health'**
+  String get ancIronBenefit2;
+
+  /// No description provided for @ancIronBenefit3.
+  ///
+  /// In en, this message translates to:
+  /// **'Supports Baby\'s Growth'**
+  String get ancIronBenefit3;
+
+  /// No description provided for @ancCalciumBenefit1.
+  ///
+  /// In en, this message translates to:
+  /// **'Strong Bones'**
+  String get ancCalciumBenefit1;
+
+  /// No description provided for @ancCalciumBenefit2.
+  ///
+  /// In en, this message translates to:
+  /// **'Prevents Hypertension'**
+  String get ancCalciumBenefit2;
+
+  /// No description provided for @ancCalciumBenefit3.
+  ///
+  /// In en, this message translates to:
+  /// **'Supports Fetal Growth'**
+  String get ancCalciumBenefit3;
+
+  /// No description provided for @ancMaternalNutrition.
+  ///
+  /// In en, this message translates to:
+  /// **'Maternal Nutrition'**
+  String get ancMaternalNutrition;
+
+  /// No description provided for @ancNutritionCounselling.
+  ///
+  /// In en, this message translates to:
+  /// **'Nutrition counselling received'**
+  String get ancNutritionCounselling;
+
+  /// No description provided for @ancWeightMonitored.
+  ///
+  /// In en, this message translates to:
+  /// **'Weight monitored'**
+  String get ancWeightMonitored;
+
+  /// No description provided for @ancSupplementaryNutrition.
+  ///
+  /// In en, this message translates to:
+  /// **'Supplementary nutrition received'**
+  String get ancSupplementaryNutrition;
+
+  /// No description provided for @ancDose1.
+  ///
+  /// In en, this message translates to:
+  /// **'Dose 1'**
+  String get ancDose1;
+
+  /// No description provided for @ancDose2.
+  ///
+  /// In en, this message translates to:
+  /// **'Dose 2'**
+  String get ancDose2;
+
+  /// No description provided for @ancBooster.
+  ///
+  /// In en, this message translates to:
+  /// **'Booster'**
+  String get ancBooster;
+
+  /// No description provided for @ancReceived.
+  ///
+  /// In en, this message translates to:
+  /// **'Received'**
+  String get ancReceived;
+
+  /// No description provided for @ancDateValue.
+  ///
+  /// In en, this message translates to:
+  /// **'Date - {date}'**
+  String ancDateValue(String date);
+
+  /// No description provided for @ancScanPregnancy.
+  ///
+  /// In en, this message translates to:
+  /// **'Pregnancy Scans'**
+  String get ancScanPregnancy;
+
+  /// No description provided for @ancScanEarly.
+  ///
+  /// In en, this message translates to:
+  /// **'Early Scan'**
+  String get ancScanEarly;
+
+  /// No description provided for @ancScanAnomaly.
+  ///
+  /// In en, this message translates to:
+  /// **'Anomaly Scan'**
+  String get ancScanAnomaly;
+
+  /// No description provided for @ancScanGrowth.
+  ///
+  /// In en, this message translates to:
+  /// **'Growth Scan'**
+  String get ancScanGrowth;
+
+  /// No description provided for @ancDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get ancDone;
+
+  /// No description provided for @ancLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load ANC services'**
+  String get ancLoadError;
+
+  /// No description provided for @ancRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry'**
+  String get ancRetry;
+
+  /// No description provided for @ancSaveDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Save Details'**
+  String get ancSaveDetails;
+
+  /// No description provided for @ancSavedSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved successfully'**
+  String get ancSavedSuccess;
+
+  /// No description provided for @ancSaveFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not save — please try again'**
+  String get ancSaveFailed;
+
   /// No description provided for @chatbot.
   ///
   /// In en, this message translates to:

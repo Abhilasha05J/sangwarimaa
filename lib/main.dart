@@ -20,11 +20,14 @@ import 'core/services/notification_service.dart';
 import 'core/services/token_storage_service.dart';
 import 'features/ancservices/presentation/controller/anc_services_controller.dart';
 import 'features/auth/presentation/provider/auth_providers.dart';
+import 'firebase_options.dart';
 
 void main() async {
   final widgetsBinding = WidgetsFlutterBinding.ensureInitialized();
   FlutterNativeSplash.preserve(widgetsBinding: widgetsBinding);
-  await Firebase.initializeApp();
+  await Firebase.initializeApp(
+    options: DefaultFirebaseOptions.currentPlatform,
+  );
 
   // ── Crashlytics: capture Flutter framework errors and uncaught async errors ──
   FlutterError.onError = FirebaseCrashlytics.instance.recordFlutterFatalError;

@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 import 'package:flutter_tts/flutter_tts.dart';
 import 'package:speech_to_text/speech_to_text.dart';
@@ -135,33 +134,6 @@ class _ChatbotScreenState extends ConsumerState<ChatbotScreen> {
           top: false,
           child: Column(
             children: [
-              // if (messages.isNotEmpty)
-              //   InkWell(
-              //     onTap: () => ref.read(chatMessagesProvider.notifier).refresh(),
-              //     child: Container(
-              //       width: double.infinity,
-              //       padding: const EdgeInsets.symmetric(
-              //         vertical: 6,
-              //         horizontal: AppSpacing.md,
-              //       ),
-              //       color: AppColors.hintText.withOpacity(0.07),
-              //       child: Row(
-              //         mainAxisAlignment: MainAxisAlignment.center,
-              //         children: [
-              //           Icon(Icons.refresh_rounded,
-              //               size: 14, color: AppColors.hintText),
-              //           const SizedBox(width: 4),
-              //           Text(
-              //             l10n.chatbotRefresh,
-              //             style: AppTypography.bodySmall.copyWith(
-              //               color: AppColors.hintText,
-              //               fontSize: 11,
-              //             ),
-              //           ),
-              //         ],
-              //       ),
-              //     ),
-              //   ),
               Expanded(
                 child: RefreshIndicator(
                   onRefresh: () =>
@@ -550,30 +522,72 @@ class _ChatInputBarState extends State<_ChatInputBar>
       return;
     }
 
-    final available = await _stt.initialize(
-      onError: (_) {
-        setState(() => _isListening = false);
-        _pulseCtrl.stop();
-        _pulseCtrl.reset();
-      },
-      onStatus: (status) {
-        // 'done' fires when the user stops speaking — auto-send then.
-        if (status == SpeechToText.doneStatus) {
+    // final available = await _stt.initialize(
+    //   onError: (_) {
+    //     setState(() => _isListening = false);
+    //     _pulseCtrl.stop();
+    //     _pulseCtrl.reset();
+    //   },
+    //   onStatus: (status) {
+    //     // 'done' fires when the user stops speaking — auto-send then.
+    //     if (status == SpeechToText.doneStatus) {
+    //       setState(() => _isListening = false);
+    //       _pulseCtrl.stop();
+    //       _pulseCtrl.reset();
+    //       final text = widget.controller.text.trim();
+    //       if (text.isNotEmpty && !_hasSent) {
+    //         _hasSent = true;
+    //         widget.onVoiceSent();
+    //         widget.controller.clear();
+    //         widget.onSend(text);
+    //       }
+    //     }
+    //   },
+    // );
+    //
+    // if (!available) return;
+    bool available = false;
+    try {
+      available = await _stt.initialize(
+        onError: (_) {
+          if (!mounted) return;
           setState(() => _isListening = false);
           _pulseCtrl.stop();
           _pulseCtrl.reset();
-          final text = widget.controller.text.trim();
-          if (text.isNotEmpty && !_hasSent) {
-            _hasSent = true;
-            widget.onVoiceSent();
-            widget.controller.clear();
-            widget.onSend(text);
+        },
+        onStatus: (status) {
+          // 'done' fires when the user stops speaking — auto-send then.
+          if (status == SpeechToText.doneStatus) {
+            if (!mounted) return;
+            setState(() => _isListening = false);
+            _pulseCtrl.stop();
+            _pulseCtrl.reset();
+            final text = widget.controller.text.trim();
+            if (text.isNotEmpty && !_hasSent) {
+              _hasSent = true;
+              widget.onVoiceSent();
+              widget.controller.clear();
+              widget.onSend(text);
+            }
           }
-        }
-      },
-    );
+        },
+      );
+    } catch (_) {
+      available = false;
+    }
 
-    if (!available) return;
+    if (!available) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text(
+              'Voice input is not available. Check microphone and speech permissions in Settings.',
+            ),
+          ),
+        );
+      }
+      return;
+    }
 
     // Locale: use Hindi locale on Hindi, English otherwise.
     // 'hi_IN' is the BCP-47 tag Android/iOS both understand.

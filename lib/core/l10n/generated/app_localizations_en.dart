@@ -1451,6 +1451,191 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get ancGestationalAge => 'GESTATIONAL AGE';
+
+  @override
+  String get ancHighRiskStatus => 'High-Risk Status : ';
+
+  @override
+  String get ancYes => 'Yes';
+
+  @override
+  String get ancNo => 'No';
+
+  @override
+  String get ancNA => 'NA';
+
+  @override
+  String ancWeeksValue(int count) {
+    return '$count Weeks';
+  }
+
+  @override
+  String get ancEdd => 'EDD';
+
+  @override
+  String get ancBpcrScore => 'BPCR Score';
+
+  @override
+  String ancVisitN(int number) {
+    return 'ANC Visit $number';
+  }
+
+  @override
+  String get ancWeekRangeVisit1 => 'Before 12 Weeks';
+
+  @override
+  String get ancWeekRangeVisit2 => '14-26 Weeks';
+
+  @override
+  String get ancWeekRangeVisit3 => '28-34 Weeks';
+
+  @override
+  String get ancWeekRangeVisit4 => '36 Weeks';
+
+  @override
+  String get ancPregnancyRegistration => 'Pregnancy Registration';
+
+  @override
+  String ancRegisteredDate(String date) {
+    return 'Registered Date - $date';
+  }
+
+  @override
+  String get ancStatus => 'Status';
+
+  @override
+  String ancStatusValue(String value) {
+    return 'Status : $value';
+  }
+
+  @override
+  String get ancPregnancyRegistered => 'Pregnancy registered';
+
+  @override
+  String get ancMcpCardReceived => 'MCP Card received';
+
+  @override
+  String get ancRchIdGenerated => 'RCH ID generated';
+
+  @override
+  String get ancAshaAssigned => 'ASHA assigned';
+
+  @override
+  String get ancVisitTimeline => 'ANC Visit Timeline';
+
+  @override
+  String get ancMedicineTracker => 'Medicine Tracker';
+
+  @override
+  String get ancImmunizationDuringPregnancy => 'Immunization During Pregnancy';
+
+  @override
+  String get ancUltrasoundMonitoring => 'Ultrasound Monitoring';
+
+  @override
+  String get ancCompleted => 'Completed';
+
+  @override
+  String get ancDue => 'Due';
+
+  @override
+  String ancUnlocksAtWeek(int week) {
+    return 'Unlocks at week $week';
+  }
+
+  @override
+  String ancTestsCount(int done, int total) {
+    return 'Tests : $done/$total';
+  }
+
+  @override
+  String get ancIron => 'Iron';
+
+  @override
+  String get ancCalcium => 'Calcium';
+
+  @override
+  String get ancBenefits => 'Benefits';
+
+  @override
+  String get ancIronBenefit1 => 'Prevents Anemia';
+
+  @override
+  String get ancIronBenefit2 => 'Improves Maternal Health';
+
+  @override
+  String get ancIronBenefit3 => 'Supports Baby\'s Growth';
+
+  @override
+  String get ancCalciumBenefit1 => 'Strong Bones';
+
+  @override
+  String get ancCalciumBenefit2 => 'Prevents Hypertension';
+
+  @override
+  String get ancCalciumBenefit3 => 'Supports Fetal Growth';
+
+  @override
+  String get ancMaternalNutrition => 'Maternal Nutrition';
+
+  @override
+  String get ancNutritionCounselling => 'Nutrition counselling received';
+
+  @override
+  String get ancWeightMonitored => 'Weight monitored';
+
+  @override
+  String get ancSupplementaryNutrition => 'Supplementary nutrition received';
+
+  @override
+  String get ancDose1 => 'Dose 1';
+
+  @override
+  String get ancDose2 => 'Dose 2';
+
+  @override
+  String get ancBooster => 'Booster';
+
+  @override
+  String get ancReceived => 'Received';
+
+  @override
+  String ancDateValue(String date) {
+    return 'Date - $date';
+  }
+
+  @override
+  String get ancScanPregnancy => 'Pregnancy Scans';
+
+  @override
+  String get ancScanEarly => 'Early Scan';
+
+  @override
+  String get ancScanAnomaly => 'Anomaly Scan';
+
+  @override
+  String get ancScanGrowth => 'Growth Scan';
+
+  @override
+  String get ancDone => 'Done';
+
+  @override
+  String get ancLoadError => 'Could not load ANC services';
+
+  @override
+  String get ancRetry => 'Retry';
+
+  @override
+  String get ancSaveDetails => 'Save Details';
+
+  @override
+  String get ancSavedSuccess => 'Saved successfully';
+
+  @override
+  String get ancSaveFailed => 'Could not save — please try again';
+
+  @override
   String get chatbot => 'Chatbot';
 
   @override

@@ -1,4 +1,5 @@
 import 'dart:developer' as developer;
+import 'dart:io' show Platform;
 import 'package:firebase_analytics/firebase_analytics.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
@@ -44,7 +45,14 @@ class NotificationService {
 
     // ── Local notifications (Android channel + init) ──────────────────
     const androidInit = AndroidInitializationSettings('@drawable/ic_notification');
-    const initSettings = InitializationSettings(android: androidInit);
+    const iosInit = DarwinInitializationSettings(
+      // FCM requestPermission() below handles the prompt, so don't ask twice.
+      requestAlertPermission: false,
+      requestBadgePermission: false,
+      requestSoundPermission: false,
+    );
+    const initSettings =
+    InitializationSettings(android: androidInit, iOS: iosInit);
 
     await _localNotifications.initialize(
       initSettings,
@@ -80,7 +88,12 @@ class NotificationService {
       badge: true,
       sound: true,
     );
-
+    await FirebaseMessaging.instance
+        .setForegroundNotificationPresentationOptions(
+      alert: false, // we show our own local notification in onMessage
+      badge: true,
+      sound: false,
+    );
     // ── Background handler (registered once, top-level) ────────────────
     FirebaseMessaging.onBackgroundMessage(firebaseBackgroundMessageHandler);
 
@@ -138,6 +151,7 @@ class NotificationService {
           importance: Importance.high,
           priority: Priority.high,
         ),
+        iOS: DarwinNotificationDetails(),
       ),
       payload: message.data['route'],
     );

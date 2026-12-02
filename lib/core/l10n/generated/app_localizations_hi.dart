@@ -50,7 +50,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get identityVerification => 'पहचान सत्यापन';
 
   @override
-  String get loginTitle => 'अपने खाते में लॉग इन करें';
+  String get loginTitle => 'लॉग इन करें';
 
   @override
   String get noAccount => 'खाता नहीं है?';
@@ -437,14 +437,14 @@ class AppLocalizationsHi extends AppLocalizations {
   String get myProfile => 'प्रोफ़ाइल';
 
   @override
-  String get bpcrModule => 'BPCR';
+  String get bpcrModule => 'बीपीसीआर';
 
   @override
   String get bpcrdesc =>
       'जन्म तैयारी एवं जटिलता तत्परता (BPCR) के महत्वपूर्ण चरणों की प्रगति को ट्रैक करें।';
 
   @override
-  String get bpcr_index_title => 'BPCR इंडेक्स (10 घटक)';
+  String get bpcr_index_title => 'बीपीसीआर इंडेक्स (10 घटक)';
 
   @override
   String get bpcr_nearest_title => 'सबसे नज़दीकी स्वास्थ्य सुविधाएं';
@@ -537,7 +537,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get bpcr_remove_facility => 'हटाएं';
 
   @override
-  String get ancServices => 'ANC सेवाएं';
+  String get ancServices => 'एएनसी सेवाएं';
 
   @override
   String get faqs => 'सामान्य प्रश्न';
@@ -582,7 +582,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get bpcrSubtitle => 'सुरक्षित प्रसव के लिए सभी 10 घटक पूरे करें';
 
   @override
-  String get bpcrScore => 'BPCR स्कोर';
+  String get bpcrScore => 'बीपीसीआर स्कोर';
 
   @override
   String bpcrScoreValue(int score) {
@@ -664,7 +664,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get bpcrIncomplete => 'अधूरा';
 
   @override
-  String get bpcrUpdateSuccess => 'BPCR चेकलिस्ट अपडेट हो गई।';
+  String get bpcrUpdateSuccess => 'बीपीसीआर चेकलिस्ट अपडेट हो गई।';
 
   @override
   String get bpcr_back => 'वापस';
@@ -769,7 +769,7 @@ class AppLocalizationsHi extends AppLocalizations {
       'डोनर नहीं हटाया जा सका। पुनः प्रयास करें।';
 
   @override
-  String get bpcr_summary_title => 'BPCR';
+  String get bpcr_summary_title => 'बीपीसीआर';
 
   @override
   String get bpcr_band_excellent => 'उत्कृष्ट';
@@ -792,7 +792,7 @@ class AppLocalizationsHi extends AppLocalizations {
   }
 
   @override
-  String get bpcr_domain_checklist_title => 'BPCR डोमेन चेकलिस्ट';
+  String get bpcr_domain_checklist_title => 'बीपीसीआर डोमेन चेकलिस्ट';
 
   @override
   String get bpcr_pts_suffix => 'अंक';
@@ -1394,7 +1394,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get learnMore => 'अधिक जानें';
 
   @override
-  String get ancTitle => 'ANC सेवाएं';
+  String get ancTitle => 'एएनसी सेवाएं';
 
   @override
   String get ancdesc => 'वर्तमान गर्भावस्था के लिए उपलब्ध सेवाएँ';
@@ -1415,11 +1415,11 @@ class AppLocalizationsHi extends AppLocalizations {
   String get ancNutrition => 'पोषण और आहार';
 
   @override
-  String get ancVisitDue => 'ANC विजिट देय है';
+  String get ancVisitDue => 'एएनसी विजिट देय है';
 
   @override
   String ancVisitOverdue(int days) {
-    return 'ANC विजिट $days दिन से बाकी है';
+    return 'एएनसी विजिट $days दिन से बाकी है';
   }
 
   @override
@@ -1428,16 +1428,16 @@ class AppLocalizationsHi extends AppLocalizations {
   }
 
   @override
-  String get ancVisit1 => 'पहली ANC विजिट';
+  String get ancVisit1 => 'पहली एएनसी विजिट';
 
   @override
-  String get ancVisit2 => 'दूसरी ANC विजिट';
+  String get ancVisit2 => 'दूसरी एएनसी विजिट';
 
   @override
-  String get ancVisit3 => 'तीसरी ANC विजिट';
+  String get ancVisit3 => 'तीसरी एएनसी विजिट';
 
   @override
-  String get ancVisit4 => 'चौथी ANC विजिट';
+  String get ancVisit4 => 'चौथी एएनसी विजिट';
 
   @override
   String ancVisitCompleted(String date) {
@@ -1457,6 +1457,192 @@ class AppLocalizationsHi extends AppLocalizations {
   String weekLabel(int week) {
     return 'सप्ताह $week';
   }
+
+  @override
+  String get ancGestationalAge => 'गर्भावस्था की अवधि';
+
+  @override
+  String get ancHighRiskStatus => 'उच्च जोखिम की स्थिति : ';
+
+  @override
+  String get ancYes => 'हाँ';
+
+  @override
+  String get ancNo => 'नहीं';
+
+  @override
+  String get ancNA => 'लागू नहीं';
+
+  @override
+  String ancWeeksValue(int count) {
+    return '$count सप्ताह';
+  }
+
+  @override
+  String get ancEdd => 'प्रसव की अनुमानित तिथि';
+
+  @override
+  String get ancBpcrScore => 'बीपीसीआर स्कोर';
+
+  @override
+  String ancVisitN(int number) {
+    return 'एएनसी जाँच $number';
+  }
+
+  @override
+  String get ancWeekRangeVisit1 => '12 सप्ताह से पहले';
+
+  @override
+  String get ancWeekRangeVisit2 => '14-26 सप्ताह';
+
+  @override
+  String get ancWeekRangeVisit3 => '28-34 सप्ताह';
+
+  @override
+  String get ancWeekRangeVisit4 => '36 सप्ताह';
+
+  @override
+  String get ancPregnancyRegistration => 'गर्भावस्था पंजीकरण';
+
+  @override
+  String ancRegisteredDate(String date) {
+    return 'पंजीकरण की तिथि - $date';
+  }
+
+  @override
+  String get ancStatus => 'स्थिति';
+
+  @override
+  String ancStatusValue(String value) {
+    return 'स्थिति : $value';
+  }
+
+  @override
+  String get ancPregnancyRegistered => 'गर्भावस्था पंजीकृत';
+
+  @override
+  String get ancMcpCardReceived => 'एमसीपी कार्ड प्राप्त हुआ';
+
+  @override
+  String get ancRchIdGenerated => 'आरसीएच आईडी बनाई गई';
+
+  @override
+  String get ancAshaAssigned => 'आशा कार्यकर्ता नियुक्त';
+
+  @override
+  String get ancVisitTimeline => 'एएनसी जाँच की समयरेखा';
+
+  @override
+  String get ancMedicineTracker => 'दवा ट्रैकर';
+
+  @override
+  String get ancImmunizationDuringPregnancy => 'गर्भावस्था के दौरान टीकाकरण';
+
+  @override
+  String get ancUltrasoundMonitoring => 'अल्ट्रासाउंड निगरानी';
+
+  @override
+  String get ancCompleted => 'पूरा हुआ';
+
+  @override
+  String get ancDue => 'बाकी है';
+
+  @override
+  String ancUnlocksAtWeek(int week) {
+    return '$weekवें सप्ताह में उपलब्ध होगा';
+  }
+
+  @override
+  String ancTestsCount(int done, int total) {
+    return 'जाँच : $done/$total';
+  }
+
+  @override
+  String get ancIron => 'आयरन';
+
+  @override
+  String get ancCalcium => 'कैल्शियम';
+
+  @override
+  String get ancBenefits => 'लाभ';
+
+  @override
+  String get ancIronBenefit1 => 'खून की कमी से बचाव';
+
+  @override
+  String get ancIronBenefit2 => 'माँ के स्वास्थ्य में सुधार';
+
+  @override
+  String get ancIronBenefit3 => 'बच्चे के विकास में सहायक';
+
+  @override
+  String get ancCalciumBenefit1 => 'हड्डियों को मजबूत बनाता है';
+
+  @override
+  String get ancCalciumBenefit2 => 'उच्च रक्तचाप से बचाव';
+
+  @override
+  String get ancCalciumBenefit3 => 'गर्भस्थ शिशु के विकास में सहायक';
+
+  @override
+  String get ancMaternalNutrition => 'मातृ पोषण';
+
+  @override
+  String get ancNutritionCounselling => 'पोषण संबंधी परामर्श प्राप्त हुआ';
+
+  @override
+  String get ancWeightMonitored => 'वजन की निगरानी की गई';
+
+  @override
+  String get ancSupplementaryNutrition => 'पूरक पोषण प्राप्त हुआ';
+
+  @override
+  String get ancDose1 => 'पहली खुराक';
+
+  @override
+  String get ancDose2 => 'दूसरी खुराक';
+
+  @override
+  String get ancBooster => 'बूस्टर खुराक';
+
+  @override
+  String get ancReceived => 'प्राप्त हुआ';
+
+  @override
+  String ancDateValue(String date) {
+    return 'तिथि - $date';
+  }
+
+  @override
+  String get ancScanPregnancy => 'गर्भावस्था की स्कैन जाँच';
+
+  @override
+  String get ancScanEarly => 'प्रारंभिक स्कैन';
+
+  @override
+  String get ancScanAnomaly => 'विकृति जाँच स्कैन';
+
+  @override
+  String get ancScanGrowth => 'विकास जाँच स्कैन';
+
+  @override
+  String get ancDone => 'हो गया';
+
+  @override
+  String get ancLoadError => 'एएनसी सेवाएँ लोड नहीं हो सकीं';
+
+  @override
+  String get ancRetry => 'पुनः प्रयास करें';
+
+  @override
+  String get ancSaveDetails => 'जानकारी सहेजें';
+
+  @override
+  String get ancSavedSuccess => 'सफलतापूर्वक सहेजा गया';
+
+  @override
+  String get ancSaveFailed =>
+      'जानकारी सहेजी नहीं जा सकी — कृपया पुनः प्रयास करें';
 
   @override
   String get chatbot => 'चैटबॉट';
@@ -1630,7 +1816,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get noReminders => 'अभी तक कोई रिमाइंडर नहीं';
 
   @override
-  String get reminderAncVisit => 'ANC विजिट अनुस्मारक';
+  String get reminderAncVisit => 'एएनसी विजिट अनुस्मारक';
 
   @override
   String get reminderMedicine => 'दवाई अनुस्मारक';
@@ -1704,7 +1890,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get hrpCount => 'उच्च जोखिम गर्भावस्थाएं';
 
   @override
-  String get dueAncVisits => 'आज की ANC विजिट';
+  String get dueAncVisits => 'आज की एएनसी विजिट';
 
   @override
   String get totalRegistered => 'कुल पंजीकृत';
@@ -1778,13 +1964,13 @@ class AppLocalizationsHi extends AppLocalizations {
   String get filterHighRisk => 'उच्च जोखिम';
 
   @override
-  String get filterBpcrIncomplete => 'BPCR अधूरा';
+  String get filterBpcrIncomplete => 'बीपीसीआर अधूरा';
 
   @override
   String get beneficiaryDetailTitle => 'लाभार्थी विवरण';
 
   @override
-  String get ancHistory => 'ANC इतिहास';
+  String get ancHistory => 'एएनसी इतिहास';
 
   @override
   String get visitLog => 'विजिट लॉग';
@@ -1831,7 +2017,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get panelOverview => 'अवलोकन';
 
   @override
-  String get panelBpcrAnalytics => 'BPCR विश्लेषण';
+  String get panelBpcrAnalytics => 'बीपीसीआर विश्लेषण';
 
   @override
   String get panelAlertMonitoring => 'अलर्ट निगरानी';
@@ -1861,7 +2047,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get statDropOffPercent => 'ड्रॉप-ऑफ दर';
 
   @override
-  String get statAvgBpcr => 'औसत BPCR स्कोर';
+  String get statAvgBpcr => 'औसत बीपीसीआर स्कोर';
 
   @override
   String get bpcr_support_panch => 'पंच';
