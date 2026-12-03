@@ -15,6 +15,24 @@ import 'package:sangwari_maa/features/profile/presentation/provider/profile_prov
 import 'package:sangwari_maa/shared/providers/locale_provider.dart';
 import 'package:sangwari_maa/shared/widgets/app_bar.dart';
 import 'package:sangwari_maa/shared/widgets/bottom_navbar.dart';
+import 'package:sangwari_maa/features/registration/data/model/village_model.dart';
+import 'package:sangwari_maa/features/registration/presentation/widgets/village_picker_field.dart';
+import 'package:sangwari_maa/features/bpcr/presentation/providers/bpcr_providers.dart';
+import 'package:sangwari_maa/features/bpcr/presentation/providers/bpcr_nearest_providers.dart';
+import 'package:sangwari_maa/features/bpcr/presentation/providers/bpcr_summary_providers.dart';
+import 'package:sangwari_maa/features/careteam/presentation/providers/care_team_providers.dart';
+
+/// Everything that hangs off her village_id on the server.
+void _refreshVillageDependents(WidgetRef ref) {
+  ref.read(routeTargetProvider.notifier).set(null);
+  ref.invalidate(nearestFacilitiesProvider);
+  ref.invalidate(bpcrFacilitiesProvider);
+  ref.invalidate(bpcrSbaProvider);
+  ref.invalidate(bpcrScoreProvider);
+  ref.invalidate(bpcrEmergencyHubProvider);
+  ref.invalidate(careTeamControllerProvider);
+  ref.invalidate(ashaOptionsProvider); // whole family
+}
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Icon asset paths — assets/icons/*.png
@@ -43,6 +61,7 @@ class _MotherFieldKeys {
   static const bloodGroup = 'blood_group';
   static const lmp = 'lmp';
   static const village = 'village';
+  static const villageId = 'village_id';
   static const block = 'block';
   static const district = 'district';
 }
@@ -625,6 +644,52 @@ class _EditableDateCell extends StatelessWidget {
   }
 }
 
+class _PickerCell extends StatelessWidget {
+  final String label;
+  final String? value;
+  final String tapToAddLabel;
+  final VoidCallback onTap;
+  const _PickerCell({required this.label, required this.value, required this.tapToAddLabel, required this.onTap});
+
+  @override
+  Widget build(BuildContext context) {
+    final hasValue = value != null && value!.trim().isNotEmpty;
+    return GestureDetector(
+      onTap: onTap,
+      child: Container(
+        width: double.infinity,
+        padding: const EdgeInsets.all(AppSpacing.sm),
+        decoration: BoxDecoration(
+          color: AppColors.cellBg,
+          borderRadius: BorderRadius.circular(AppSpacing.radiusMd),
+          border: Border.all(color: AppColors.accent.withValues(alpha: 0.35)),
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Text(label, style: AppTypography.bodySmall.copyWith(color: AppColors.hintText)),
+                const Icon(Icons.expand_more, size: 16, color: AppColors.hintText),
+              ],
+            ),
+            const SizedBox(height: 4),
+            Text(
+              hasValue ? value! : tapToAddLabel,
+              style: AppTypography.bodyLarge.copyWith(
+                fontWeight: FontWeight.w700,
+                color: hasValue ? AppColors.bodyText : AppColors.hintText,
+                fontStyle: hasValue ? FontStyle.normal : FontStyle.italic,
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
 class _EditableBloodGroupCell extends StatelessWidget {
   final String label;
   final String? value;
@@ -734,7 +799,8 @@ class _MotherProfileSectionState extends ConsumerState<_MotherProfileSection> {
   Map<String, String> _fieldErrors = {};
   TextEditingController? _name;
   TextEditingController? _age;
-  TextEditingController? _village;
+  VillageModel? _pickedVillage;   // chosen from the list -> village_id is sent
+  String? _notListedName;         // "not listed" -> free text, village_id cleared
   TextEditingController? _block;
   TextEditingController? _district;
   DateTime? _dob;
@@ -745,7 +811,8 @@ class _MotherProfileSectionState extends ConsumerState<_MotherProfileSection> {
     final d = widget.data;
     _name = TextEditingController(text: d.name ?? '');
     _age = TextEditingController(text: d.age?.toString() ?? '');
-    _village = TextEditingController(text: d.village ?? '');
+    _pickedVillage = null;
+    _notListedName = null;
     _block = TextEditingController(text: d.block ?? '');
     _district = TextEditingController(text: d.district ?? '');
     _dob = d.dob == null ? null : DateTime.tryParse(d.dob!);
@@ -763,12 +830,10 @@ class _MotherProfileSectionState extends ConsumerState<_MotherProfileSection> {
   void _disposeControllers() {
     _name?.dispose();
     _age?.dispose();
-    _village?.dispose();
     _block?.dispose();
     _district?.dispose();
     _name = null;
     _age = null;
-    _village = null;
     _block = null;
     _district = null;
   }
@@ -777,6 +842,26 @@ class _MotherProfileSectionState extends ConsumerState<_MotherProfileSection> {
   void dispose() {
     _disposeControllers();
     super.dispose();
+  }
+
+  String? get _villageDisplay => _pickedVillage?.name ?? _notListedName ?? widget.data.village;
+
+  Future<void> _pickVillage() async {
+    final result = await showVillagePickerSheet(context, ref);
+    if (result == null || !mounted) return;
+    final v = result.village;
+    if (v != null && !v.hasFacilityData) {
+      // backend 404s on villages with no SHC linked yet
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(widget.l10n.villageNoFacilityData)),
+      );
+      return;
+    }
+    setState(() {
+      _pickedVillage = v;
+      _notListedName = result.notListedName;
+      if (v != null) _block!.text = v.block; // read-only preview; server re-resolves
+    });
   }
 
   Future<void> _save() async {
@@ -799,23 +884,30 @@ class _MotherProfileSectionState extends ConsumerState<_MotherProfileSection> {
       _MotherFieldKeys.dob: _dob?.toIso8601String().split('T').first,
       _MotherFieldKeys.bloodGroup: _bloodGroup,
       _MotherFieldKeys.lmp: _lmp?.toIso8601String().split('T').first,
-      _MotherFieldKeys.village: _village!.text.trim(),
-      _MotherFieldKeys.block: _block!.text.trim(),
-      _MotherFieldKeys.district: _district!.text.trim(),
     }..removeWhere((_, v) => v == null || v == '');
+
+    // Added AFTER removeWhere so the explicit null (unlink) is not stripped.
+    if (_pickedVillage != null) {
+      body[_MotherFieldKeys.villageId] = _pickedVillage!.id; // server fills village, phc, block, district
+    } else if (_notListedName != null) {
+      body[_MotherFieldKeys.villageId] = null; // explicit null = "not listed", unlink
+      body[_MotherFieldKeys.village] = _notListedName;
+      body[_MotherFieldKeys.block] = _block!.text.trim();
+      body[_MotherFieldKeys.district] = _district!.text.trim();
+    }
 
     final result = await ref.read(profileRepositoryProvider).updateWomenProfileFields(body);
     if (!mounted) return;
     result.fold(
           (failure) {
-            setState(() {
-              _saving = false;
-              if (failure is ValidationFailure) {
-                _fieldErrors = {
-                  for (final entry in failure.fieldErrors.entries) entry.key: entry.value.first,
-                };
-              }
-            });
+        setState(() {
+          _saving = false;
+          if (failure is ValidationFailure) {
+            _fieldErrors = {
+              for (final entry in failure.fieldErrors.entries) entry.key: entry.value.first,
+            };
+          }
+        });
         // Surfacing the real failure message now instead of a generic
         // string — if this keeps failing, this text is what to send back
         // so the actual cause (validation error, schema mismatch, etc.)
@@ -824,16 +916,20 @@ class _MotherProfileSectionState extends ConsumerState<_MotherProfileSection> {
           SnackBar(content: Text('${widget.l10n.updateFailed}: ${failure.message}')),
         );
       },
-          (_) async {
+          (data) async {
         await ref.read(womenProfileControllerProvider.notifier).refresh();
         if (!mounted) return;
+        if (data['village_changed'] == true) _refreshVillageDependents(ref);
+        final reviewAsha = data['asha_review_needed'] == true;
         _disposeControllers();
         setState(() {
           _editing = false;
           _saving = false;
           _fieldErrors = {};
         });
-        ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(widget.l10n.profileUpdated)));
+        ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+          content: Text(reviewAsha ? widget.l10n.careTeamReviewSnack : widget.l10n.profileUpdated),
+        ));
       },
     );
   }
@@ -901,7 +997,10 @@ class _MotherProfileSectionState extends ConsumerState<_MotherProfileSection> {
             label: l10n.dateOfBirth,
             value: _dob,
             tapToAddLabel: l10n.tapToAdd,
-            onPick: (v) => setState(() => _dob = v),
+            onPick: (v) => setState(() {
+              _dob = v;
+              _age!.text = calculateAge(v).toString(); // keep age in sync with DOB
+            }),
           ),
         ],
         const SizedBox(height: AppSpacing.sm),
@@ -914,10 +1013,7 @@ class _MotherProfileSectionState extends ConsumerState<_MotherProfileSection> {
             label: l10n.lmpDate,
             value: _lmp,
             tapToAddLabel: l10n.tapToAdd,
-            onPick: (v) => setState(() {
-              _dob = v;
-              _age!.text = calculateAge(v).toString(); // keep age in sync with DOB
-            }),
+            onPick: (v) => setState(() => _lmp = v),
           )
               : _FieldCell(
             label: l10n.lmpDate,
@@ -953,12 +1049,25 @@ class _MotherProfileSectionState extends ConsumerState<_MotherProfileSection> {
         ),
         const SizedBox(height: AppSpacing.sm),
         if (_editing) ...[
-          _FieldRow(cells: [
-            _EditableTextCell(label: l10n.village, controller: _village!),
-            _EditableTextCell(label: l10n.block, controller: _block!),
-          ]),
+          _PickerCell(
+            label: l10n.village,
+            value: _villageDisplay,
+            tapToAddLabel: l10n.tapToAdd,
+            onTap: _pickVillage,
+          ),
           const SizedBox(height: AppSpacing.sm),
-          _EditableTextCell(label: l10n.district, controller: _district!),
+          if (_notListedName != null)
+          // Not-listed villages have no record to derive block/district from.
+            _FieldRow(cells: [
+              _EditableTextCell(label: l10n.block, controller: _block!),
+              _EditableTextCell(label: l10n.district, controller: _district!),
+            ])
+          else
+            _FieldCell(
+              label: l10n.block,
+              value: _pickedVillage?.block ?? widget.data.block,
+              notProvidedLabel: l10n.notProvided,
+            ),
         ] else
           Container(
             width: double.infinity,
@@ -1033,7 +1142,7 @@ class _FamilyDetailsSectionState extends ConsumerState<_FamilyDetailsSection> {
     setState(() => _editing = true);
   }
 
-    void _cancelEditing() {
+  void _cancelEditing() {
     _disposeControllers();
     setState(() => _editing = false);
   }
@@ -1087,14 +1196,14 @@ class _FamilyDetailsSectionState extends ConsumerState<_FamilyDetailsSection> {
     if (!mounted) return;
     result.fold(
           (failure) {
-            setState(() {
-              _saving = false;
-              if (failure is ValidationFailure) {
-                _fieldErrors = {
-                  for (final entry in failure.fieldErrors.entries) entry.key: entry.value.first,
-                };
-              }
-            });
+        setState(() {
+          _saving = false;
+          if (failure is ValidationFailure) {
+            _fieldErrors = {
+              for (final entry in failure.fieldErrors.entries) entry.key: entry.value.first,
+            };
+          }
+        });
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(content: Text('${widget.l10n.updateFailed}: ${failure.message}')),
         );
@@ -1287,16 +1396,16 @@ class _GeneralSettingsSection extends StatelessWidget {
               ),
               const Divider(height: 1, color: Color(0xFFF0F0F0)),
 
-        _SettingsRow(
-        icon: _ProfileIcons.alert,
-          title: l10n.remindersAlerts,
-          subtitle: l10n.remindersAlertsDesc,
-          trailing: GestureDetector(
-            onTap: _openNotificationSettings,
-            child: Text('${l10n.change} \u203a',
-                style: AppTypography.bodyMedium.copyWith(color: AppColors.accent, fontWeight: FontWeight.w700)),
-          ),
-        ),
+              _SettingsRow(
+                icon: _ProfileIcons.alert,
+                title: l10n.remindersAlerts,
+                subtitle: l10n.remindersAlertsDesc,
+                trailing: GestureDetector(
+                  onTap: _openNotificationSettings,
+                  child: Text('${l10n.change} \u203a',
+                      style: AppTypography.bodyMedium.copyWith(color: AppColors.accent, fontWeight: FontWeight.w700)),
+                ),
+              ),
             ],
           ),
         ),

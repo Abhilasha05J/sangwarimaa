@@ -71,15 +71,24 @@ class ProfileRepository {
   /// confirmed against register_woman()'s Beneficiary(...) construction.
   /// Empty/null entries should be stripped by the caller before calling this
   /// so we don't accidentally blank out a field the user didn't touch.
-  Future<Either<Failure, void>> updateWomenProfileFields(Map<String, dynamic> fields) async {
+  // Future<Either<Failure, void>> updateWomenProfileFields(Map<String, dynamic> fields) async {
+  //   try {
+  //     await _remote.updateWomenProfile(fields);
+  //     return const Right(null);
+  //   } catch (e) {
+  //     return Left(mapExceptionToFailure(e));
+  //   }
+  // }
+  Future<Either<Failure, Map<String, dynamic>>> updateWomenProfileFields(Map<String, dynamic> fields) async {
     try {
-      await _remote.updateWomenProfile(fields);
-      return const Right(null);
+      final response = await _remote.updateWomenProfile(fields);
+      final envelope = response.response.data; // assumes HttpResponse like getWomenProfile; adjust if it returns the body directly
+      final data = envelope is Map<String, dynamic> ? envelope['data'] : null;
+      return Right(data is Map<String, dynamic> ? data : const {});
     } catch (e) {
       return Left(mapExceptionToFailure(e));
     }
   }
-
   /// Fetches the full women profile (user + profile + pregnancy) for display
   /// on the Profile screen. Unlike [isProfileComplete], this surfaces the
   /// whole parsed model rather than just a boolean.

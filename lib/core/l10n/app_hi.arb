@@ -182,6 +182,12 @@
   "careTeamSaveError": "जानकारी सहेजी नहीं जा सकी। कृपया पुनः प्रयास करें।",
 
   "careTeamCallFailed": "फ़ोन डायलर नहीं खुल सका",
+  "careTeamReviewBanner": "आपका पता बदल गया है। हो सकता है कि आपकी आशा आपके नए गाँव में सेवा न देती हों।",
+  "careTeamReviewAction": "आशा की समीक्षा करें",
+  "careTeamKeepCurrent": "वर्तमान आशा को बनाए रखें",
+  "careTeamNotInYourArea": "आपके नए गाँव में सेवा नहीं देतीं",
+  "careTeamReviewSnack": "प्रोफ़ाइल अपडेट हो गई है। कृपया होम स्क्रीन पर अपनी आशा की समीक्षा करें।",
+  "villageNoFacilityData": "इस गाँव के लिए स्वास्थ्य सुविधा की जानकारी अभी उपलब्ध नहीं है।",
 
   "myProfile": "प्रोफ़ाइल",
   "bpcrModule": "बीपीसीआर",

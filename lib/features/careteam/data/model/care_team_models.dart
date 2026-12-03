@@ -10,6 +10,7 @@ class AshaModel {
   final String name;
   final String? fatherHusbandName;
   final String? village; // already in the app language (API `lang`)
+  final bool? servesCurrentVillage; // null = unknown / app-account ASHA
   final String? shc; // already in the app language
   final String? block;
   final String? mobile; // masked ("******1234") in picker lists, full in the care-team response
@@ -20,6 +21,7 @@ class AshaModel {
     required this.name,
     this.fatherHusbandName,
     this.village,
+    this.servesCurrentVillage,
     this.shc,
     this.block,
     this.mobile,
@@ -27,15 +29,16 @@ class AshaModel {
   });
 
   factory AshaModel.fromJson(Map<String, dynamic> json) => AshaModel(
-        id: json['id'] as String? ?? '',
-        name: json['name'] as String? ?? '',
-        fatherHusbandName: json['father_husband_name'] as String?,
-        village: json['village'] as String?,
-        shc: json['shc'] as String?,
-        block: json['block'] as String?,
-        mobile: json['mobile'] as String?,
-        isPrimary: json['is_primary'] as bool? ?? false,
-      );
+    id: json['id'] as String? ?? '',
+    name: json['name'] as String? ?? '',
+    fatherHusbandName: json['father_husband_name'] as String?,
+    village: json['village'] as String?,
+    servesCurrentVillage: json['serves_current_village'] as bool?,
+    shc: json['shc'] as String?,
+    block: json['block'] as String?,
+    mobile: json['mobile'] as String?,
+    isPrimary: json['is_primary'] as bool? ?? false,
+  );
 
   /// Last 10 digits when the number is a full, callable number; null when masked or missing.
   String? get callableNumber {
@@ -99,12 +102,14 @@ class CareTeamResponse {
   final String? source; // 'directory' | 'app' | null
   final AshaModel? primary;
   final List<AshaModel> backups;
+  final bool needsReview; // her saved ASHA(s) don't serve her current village
 
   const CareTeamResponse({
     required this.selected,
     required this.source,
     required this.primary,
     required this.backups,
+    this.needsReview = false,
   });
 
   factory CareTeamResponse.fromJson(Map<String, dynamic> raw) {
@@ -112,6 +117,7 @@ class CareTeamResponse {
     return CareTeamResponse(
       selected: json['selected'] as bool? ?? false,
       source: json['source'] as String?,
+      needsReview: json['needs_review'] as bool? ?? false,
       primary: json['primary'] == null
           ? null
           : AshaModel.fromJson(json['primary'] as Map<String, dynamic>),

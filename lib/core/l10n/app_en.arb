@@ -404,6 +404,13 @@
   "careTeamCallFailed": "Couldn't open the phone dialer",
   "@careTeamCallFailed": { "description": "Dashboard care team: call button failed" },
 
+  "careTeamReviewBanner": "Your address changed. Your ASHA may not serve your new village.",
+  "careTeamReviewAction": "Review ASHA",
+  "careTeamKeepCurrent": "Keep current",
+  "careTeamNotInYourArea": "Not in your new village",
+  "careTeamReviewSnack": "Profile updated. Please review your ASHA on the home screen.",
+  "villageNoFacilityData": "Health facility data isn't available for this village yet",
+
   "myProfile": "Profile",
   "@myProfile": {},
 

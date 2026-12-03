@@ -434,6 +434,27 @@ class AppLocalizationsHi extends AppLocalizations {
   String get careTeamCallFailed => 'फ़ोन डायलर नहीं खुल सका';
 
   @override
+  String get careTeamReviewBanner =>
+      'आपका पता बदल गया है। हो सकता है कि आपकी आशा आपके नए गाँव में सेवा न देती हों।';
+
+  @override
+  String get careTeamReviewAction => 'आशा की समीक्षा करें';
+
+  @override
+  String get careTeamKeepCurrent => 'वर्तमान आशा को बनाए रखें';
+
+  @override
+  String get careTeamNotInYourArea => 'आपके नए गाँव में सेवा नहीं देतीं';
+
+  @override
+  String get careTeamReviewSnack =>
+      'प्रोफ़ाइल अपडेट हो गई है। कृपया होम स्क्रीन पर अपनी आशा की समीक्षा करें।';
+
+  @override
+  String get villageNoFacilityData =>
+      'इस गाँव के लिए स्वास्थ्य सुविधा की जानकारी अभी उपलब्ध नहीं है।';
+
+  @override
   String get myProfile => 'प्रोफ़ाइल';
 
   @override

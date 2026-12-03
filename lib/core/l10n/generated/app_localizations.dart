@@ -908,6 +908,42 @@ abstract class AppLocalizations {
   /// **'Couldn\'t open the phone dialer'**
   String get careTeamCallFailed;
 
+  /// No description provided for @careTeamReviewBanner.
+  ///
+  /// In en, this message translates to:
+  /// **'Your address changed. Your ASHA may not serve your new village.'**
+  String get careTeamReviewBanner;
+
+  /// No description provided for @careTeamReviewAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Review ASHA'**
+  String get careTeamReviewAction;
+
+  /// No description provided for @careTeamKeepCurrent.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep current'**
+  String get careTeamKeepCurrent;
+
+  /// No description provided for @careTeamNotInYourArea.
+  ///
+  /// In en, this message translates to:
+  /// **'Not in your new village'**
+  String get careTeamNotInYourArea;
+
+  /// No description provided for @careTeamReviewSnack.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile updated. Please review your ASHA on the home screen.'**
+  String get careTeamReviewSnack;
+
+  /// No description provided for @villageNoFacilityData.
+  ///
+  /// In en, this message translates to:
+  /// **'Health facility data isn\'t available for this village yet'**
+  String get villageNoFacilityData;
+
   /// No description provided for @myProfile.
   ///
   /// In en, this message translates to:

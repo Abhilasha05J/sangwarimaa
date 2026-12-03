@@ -38,6 +38,7 @@ class _CareTeamSectionState extends ConsumerState<CareTeamSection> {
   AshaModel? _primary;
   AshaModel? _backup;
   bool _saving = false;
+  bool _reviewDismissed = false; // session only
 
   void _enterEdit(CareTeamResponse data) {
     final p = data.primary;
@@ -252,6 +253,16 @@ class _CareTeamSectionState extends ConsumerState<CareTeamSection> {
           ],
         ),
         const SizedBox(height: AppSpacing.sm),
+        if (data.needsReview && !_reviewDismissed) ...[
+          _ReviewBanner(
+            message: l10n.careTeamReviewBanner,
+            reviewLabel: l10n.careTeamReviewAction,
+            keepLabel: l10n.careTeamKeepCurrent,
+            onReview: () => _enterEdit(data),
+            onKeep: () => setState(() => _reviewDismissed = true),
+          ),
+          const SizedBox(height: AppSpacing.sm),
+        ],
         if (primary != null) _PrimaryCard(asha: primary, onCall: () => _call(primary)),
         if (data.backups.isNotEmpty) ...[
           const SizedBox(height: AppSpacing.md),
@@ -405,6 +416,14 @@ class _PrimaryCard extends StatelessWidget {
                   _subtitle(l10n, asha),
                   style: AppTypography.bodySmall.copyWith(fontSize: 13),
                 ),
+                if (asha.servesCurrentVillage == false) ...[
+                  const SizedBox(height: 4),
+                  Text(
+                    l10n.careTeamNotInYourArea,
+                    style: AppTypography.bodySmall.copyWith(
+                        color: _kHeaderRed, fontSize: 11, fontWeight: FontWeight.w600),
+                  ),
+                ],
                 if (phone != null) ...[
                   const SizedBox(height: 4),
                   Row(
@@ -530,6 +549,49 @@ class _ErrorCard extends StatelessWidget {
         children: [
           Expanded(child: Text(message, style: AppTypography.bodySmall)),
           TextButton(onPressed: onRetry, child: Text(retryLabel)),
+        ],
+      ),
+    );
+  }
+}
+
+class _ReviewBanner extends StatelessWidget {
+  final String message, reviewLabel, keepLabel;
+  final VoidCallback onReview, onKeep;
+  const _ReviewBanner({
+    required this.message, required this.reviewLabel, required this.keepLabel,
+    required this.onReview, required this.onKeep,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.all(AppSpacing.md),
+      decoration: BoxDecoration(
+        color: const Color(0xFFFFF4E5),
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: const Color(0xFFF5D9A8)),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(message, style: AppTypography.bodySmall.copyWith(fontSize: 13)),
+          const SizedBox(height: AppSpacing.sm),
+          Row(
+            children: [
+              TextButton(
+                onPressed: onReview,
+                child: Text(reviewLabel,
+                    style: AppTypography.bodySmall.copyWith(
+                        color: _kHeaderRed, fontWeight: FontWeight.w700)),
+              ),
+              TextButton(
+                onPressed: onKeep,
+                child: Text(keepLabel,
+                    style: AppTypography.bodySmall.copyWith(color: AppColors.hintText)),
+              ),
+            ],
+          ),
         ],
       ),
     );

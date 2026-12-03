@@ -430,6 +430,27 @@ class AppLocalizationsEn extends AppLocalizations {
   String get careTeamCallFailed => 'Couldn\'t open the phone dialer';
 
   @override
+  String get careTeamReviewBanner =>
+      'Your address changed. Your ASHA may not serve your new village.';
+
+  @override
+  String get careTeamReviewAction => 'Review ASHA';
+
+  @override
+  String get careTeamKeepCurrent => 'Keep current';
+
+  @override
+  String get careTeamNotInYourArea => 'Not in your new village';
+
+  @override
+  String get careTeamReviewSnack =>
+      'Profile updated. Please review your ASHA on the home screen.';
+
+  @override
+  String get villageNoFacilityData =>
+      'Health facility data isn\'t available for this village yet';
+
+  @override
   String get myProfile => 'Profile';
 
   @override

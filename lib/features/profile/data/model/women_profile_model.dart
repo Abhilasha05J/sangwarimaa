@@ -44,6 +44,7 @@ abstract class WomenProfileDataModel with _$WomenProfileDataModel {
     @JsonKey(name: 'other_family_member_name') String? otherFamilyMemberName,
     @JsonKey(name: 'other_family_member_relation') String? otherFamilyMemberRelation,
     @JsonKey(name: 'family_contact_no') String? familyContactNo,
+    @JsonKey(name: 'village_id') String? villageId,
     String? dob, // ISO date string or null
     String? village,
     String? block,
